@@ -5,7 +5,7 @@ Parametric FreeCAD models of mechanisms I built as part of my Mechatronics Engin
 ## SHM Disc Cam and Roller Follower
 Disc cam with roller follower; the cam profile is generated with a Python macro.
 
-![Cam and roller follower](C:\Users\maxcl\OneDrive\Desktop\FreeCAD mechanisms\images/cam-follower.png)
+![Cam and roller follower](images/cam-follower.png)
 
 ## Geneva Drive
 Parametric Geneva drive model.
