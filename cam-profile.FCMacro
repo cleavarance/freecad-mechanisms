@@ -1,0 +1,32 @@
+import FreeCAD, Part, math
+
+doc = FreeCAD.ActiveDocument
+sheet = doc.getObject('Spreadsheet')  # rename if yours differs
+
+r0   = sheet.BaseRadius.Value   # e.g. 30 mm
+L    = sheet.Lift.Value         # your chosen lift, 15-25 mm
+beta = math.radians(sheet.RiseAngle.Value)  # 90 deg -> radians
+
+pts = []
+n = 180  # points around the circle (2 deg steps)
+for i in range(n + 1):
+    theta = 2 * math.pi * i / n
+    if theta <= beta:
+        s = (L / 2) * (1 - math.cos(math.pi * theta / beta))
+    else:
+        s = L  # dwell
+    r = r0 + s
+    x = r * math.cos(theta)
+    y = r * math.sin(theta)
+    pts.append(FreeCAD.Vector(x, y, 0))
+
+# Build a periodic BSpline through the points
+bs = Part.BSplineCurve()
+bs.interpolate(pts, PeriodicFlag=True)
+sk = doc.getObject('Sketch')  # your sketch's internal name
+sk.deleteAllGeometry()
+bs = Part.BSplineCurve()
+bs.interpolate(pts, PeriodicFlag=True)
+sk.addGeometry(bs, False)
+
+doc.recompute()
